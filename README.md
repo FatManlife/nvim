@@ -164,6 +164,13 @@ The leader key is **Space**. Press the keys in sequence and pause after **Space*
 | Insert | `Ctrl+e` | Close the completion menu |
 | Insert | `Ctrl+k` | Toggle function signature help |
 
+### Browse and search
+
+- `Space e` opens Oil. Press `Enter` to open a file or folder, `-` to go up a folder, and `Ctrl+c` to close Oil.
+- In Oil, press the backtick key (`` ` ``) to set the working directory to the displayed folder. Use `:pwd` to check it.
+- `Space f f` finds files and `Space f g` searches file contents in the working directory.
+- `Ctrl+6` switches to the previous file. Use `/text` to search within the current file and `n` / `N` to move between matches.
+
 ## Compile and run a standalone C file
 
 Save the file with `:w`. If Neovim’s current directory is the source directory and the filename has no spaces, run:
