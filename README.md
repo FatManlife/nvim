@@ -1,17 +1,68 @@
 # Neovim configuration
 
-A Neovim IDE setup for Kali Linux with language-server support, completion, project search, Git indicators, and relative line numbers. The theme uses warm yellow accents and a transparent editor background. In QTerminal, set the font to 15 pt and adjust transparency under **Preferences → Appearance**.
+A Neovim IDE setup for Linux with language-server support, completion, project search, Git indicators, and relative line numbers. The theme uses warm yellow accents and a transparent editor background. In QTerminal, set the font to 15 pt and adjust transparency under **Preferences → Appearance**.
 
-## Install on Kali Linux
+## Install dependencies
 
 This configuration targets Neovim 0.12 or newer and requires the Tree-sitter CLI 0.26.1 or newer for parser installation. Internet access is needed for the first launch.
+
+### Kali Rolling
 
 ```sh
 sudo apt update
 sudo apt install neovim git ripgrep tree-sitter-cli build-essential curl tar gzip unzip nodejs npm
+```
+
+### Debian, Ubuntu, and Linux Mint
+
+```sh
+sudo apt update
+sudo apt install git ripgrep build-essential curl tar gzip unzip nodejs npm
+apt-cache policy neovim tree-sitter-cli
+```
+
+Install each package that meets the version requirements above with `sudo apt install neovim` or `sudo apt install tree-sitter-cli`. Use the upstream instructions below for either missing or older package.
+
+### Fedora Workstation
+
+```sh
+sudo dnf install neovim tree-sitter-cli git ripgrep gcc gcc-c++ make curl tar gzip unzip nodejs npm
+```
+
+### Arch Linux
+
+```sh
+sudo pacman -Syu neovim tree-sitter-cli git ripgrep base-devel curl tar gzip unzip nodejs npm
+```
+
+### Check versions and install upstream releases if needed
+
+```sh
 nvim --version
 tree-sitter --version
 ```
+
+If your distribution ships an older Neovim, install the official Linux archive for your architecture. This example uses x86-64. For AArch64, change `x86_64` to `arm64`. [Neovim installation guide](https://neovim.io/doc/install/)
+
+```sh
+mkdir -p "$HOME/.local/opt"
+archive_dir=$(mktemp -d)
+curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz \
+  -o "$archive_dir/nvim.tar.gz" &&
+  tar -xzf "$archive_dir/nvim.tar.gz" -C "$HOME/.local/opt"
+export PATH="$HOME/.local/opt/nvim-linux-x86_64/bin:$PATH"
+```
+
+If Tree-sitter CLI is missing or too old, download the Linux CLI archive for your architecture from an upstream 0.26.x release at or above 0.26.1. Extract the archive, then install the extracted `tree-sitter` executable from its directory. [Tree-sitter releases](https://github.com/tree-sitter/tree-sitter/releases)
+
+```sh
+install -Dm755 tree-sitter "$HOME/.local/bin/tree-sitter"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Add the relevant `export PATH` lines to your shell startup file, such as `~/.zshrc` or `~/.bashrc`, and check both versions again.
+
+## Install the configuration
 
 After the repository has been pushed to GitHub, clone it to a separate directory. If you already have the local checkout, run the copy commands from that checkout.
 
@@ -31,17 +82,42 @@ nvim
 
 On first launch, wait for lazy.nvim to install the plugins and Mason to install the language servers. Restart Neovim after the downloads finish. The lockfile records plugin revisions. Use `:Lazy restore` to restore those revisions if needed.
 
+## Useful commands
+
+### In Neovim
+
 | Command | Purpose |
 | --- | --- |
+| `:w` / `:wq` | Save the current file / save and close the window |
+| `:q` / `:qa` | Close the current window / quit Neovim |
+| `:e path/to/file` | Open a file |
+| `:pwd` / `:cd path/to/project` | Show or change the working directory |
+| `:split` / `:vsplit` | Split the current window horizontally or vertically |
+| `:ls` / `:bnext` / `:bprevious` | List buffers or move between them |
+| `:term` | Open a terminal. Press `Ctrl+\` then `Ctrl+n` to return to Normal mode |
+| `:help topic` | Open Neovim help for a topic or command |
+| `:messages` | Review startup messages and errors |
 | `:Lazy` | View plugins and installation progress |
+| `:Lazy update` | Update plugins and record their revisions in the active lockfile |
 | `:Lazy restore` | Restore the plugin versions in the lockfile |
 | `:Mason` | View and manage language servers and tools |
 | `:MasonInstall stylua ruff prettier` | Install the configured formatters for Lua, Python, and JavaScript/TypeScript |
+| `:TSInstall c` | Install the C syntax parser manually |
 | `:TSUpdate` | Update installed Tree-sitter parsers |
 | `:checkhealth` | Check Neovim and plugin dependencies |
 | `:LspInfo` | Check active language servers |
 
 Mason is configured to install LuaLS, Pyright, Bash Language Server, TypeScript Language Server, and clangd. Some servers need a project root marker to attach. For C projects with custom compiler flags, clangd can read a `compile_commands.json` file.
+
+### In the repository
+
+| Command | Purpose |
+| --- | --- |
+| `git status` | Check the current branch and working tree |
+| `git log --oneline` | List commits with short hashes and subjects |
+| `git log --all --oneline --graph --decorate` | View the history across branches |
+| `git show <commit>` | Inspect the changes in a commit |
+| `git diff` | Review unstaged changes |
 
 ## Plugins
 
